@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+AI Forex Signal Pro
+</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link
+href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="container">
+
+<!-- ===========================
+HEADER
+=========================== -->
+
+<header>
+
+<div class="logo">
+
+<h1>
+
+📈 AI Forex Signal Pro
+
+</h1>
+
+<p>
+
+Professional AI Trading Dashboard
+
+</p>
+
+</div>
+
+<div class="header-status">
+
+<div class="status-card">
+
+<span class="status-title">
+
+Server
+
+</span>
+
+<span
+class="online">
+
+ONLINE
+
+</span>
+
+</div>
+
+<div class="status-card">
+
+<span class="status-title">
+
+Market
+
+</span>
+
+<span
+id="marketStatus">
+
+OPEN
+
+</span>
+
+</div>
+
+<div class="status-card">
+
+<span class="status-title">
+
+Next Candle
+
+</span>
+
+<span
+id="timer">
+
+60
+
+</span>
+
+</div>
+
+</div>
+
+</header>
+
+<!-- ===========================
+PAIR SELECTION
+=========================== -->
+
+<section class="pair-section">
+
+<div class="glass-card">
+
+<label>
+
+Select Currency Pair
+
+</label>
+
+<select id="pair">
+
+<option value="EUR/USD">
+
+EUR/USD
+
+</option>
+
+<option value="GBP/USD">
+
+GBP/USD
+
+</option>
+
+<option value="USD/JPY">
+
+USD/JPY
+
+</option>
+
+<option value="AUD/USD">
+
+AUD/USD
+
+</option>
+
+<option value="USD/CAD">
+
+USD/CAD
+
+</option>
+
+<option value="EUR/JPY">
+
+EUR/JPY
+
+</option>
+
+<option value="GBP/JPY">
+
+GBP/JPY
+
+</option>
+
+<option value="EUR/GBP">
+
+EUR/GBP
+
+</option>
+
+<option value="AUD/JPY">
+
+AUD/JPY
+
+</option>
+
+<option value="NZD/USD">
+
+NZD/USD
+
+</option>
+
+</select>
+
+</div>
+
+</section>
+
+<!-- ===========================
+MAIN DASHBOARD START
+=========================== -->
+
+<section class="dashboard"><!-- =========================================
+MAIN SIGNAL PANEL
+========================================= -->
+
+<div class="signal-container">
+
+    <!-- Main Signal Card -->
+
+    <div class="glass-card signal-card">
+
+        <div class="signal-header">
+
+            <h2>AI Trading Signal</h2>
+
+            <div id="signalStatus" class="wait-indicator">
+
+                WAIT
+
+            </div>
+
+        </div>
+
+        <div class="signal-body">
+
+            <div class="price-box">
+
+                <span class="label">
+
+                    Live Price
+
+                </span>
+
+                <h1 id="livePrice">
+
+                    Loading...
+
+                </h1>
+
+            </div>
+
+            <div class="confidence-box">
+
+                <span class="label">
+
+                    Confidence
+
+                </span>
+
+                <h2 id="confidence">
+
+                    0%
+
+                </h2>
+
+            </div>
+
+        </div>
+
+        <div class="prediction-area">
+
+            <div class="prediction-box bullish">
+
+                <h3>
+
+                    🟢 Bullish Chance
+
+                </h3>
+
+                <h2 id="bullChance">
+
+                    0%
+
+                </h2>
+
+            </div>
+
+            <div class="prediction-box bearish">
+
+                <h3>
+
+                    🔴 Bearish Chance
+
+                </h3>
+
+                <h2 id="bearChance">
+
+                    0%
+
+                </h2>
+
+            </div>
+
+        </div>
+
+        <div class="next-candle">
+
+            <h3>
+
+                Next Candle Prediction
+
+            </h3>
+
+            <h2 id="prediction">
+
+                WAITING...
+
+            </h2>
+
+        </div>
+
+        <div class="button-group">
+
+            <button id="generateBtn">
+
+                Generate Signal
+
+            </button>
+
+            <button id="scanBtn">
+
+                Scan All Pairs
+
+            </button>
+
+        </div>
+
+    </div>
+<!-- =========================================
+AI ANALYSIS SECTION
+========================================= -->
+
+<section class="analysis-section">
+
+    <h2 class="section-title">
+
+        🤖 AI Market Analysis
+
+    </h2>
+
+    <div class="analysis-grid">
+
+        <div class="glass-card analysis-card">
+
+            <h3>EMA 9</h3>
+
+            <h2 id="ema9">--</h2>
+
+        </div>
+
+        <div class="glass-card analysis-card">
+
+            <h3>EMA 21</h3>
+
+            <h2 id="ema21">--</h2>
+
+        </div>
+
+        <div class="glass-card analysis-card">
+
+            <h3>RSI (14)</h3>
+
+            <h2 id="rsi">--</h2>
+
+        </div>
+
+        <div class="glass-card analysis-card">
+
+            <h3>MACD</h3>
+
+            <h2 id="macd">--</h2>
+
+        </div>
+
+        <div class="glass-card analysis-card">
+
+            <h3>ATR</h3>
+
+            <h2 id="atr">--</h2>
+
+        </div>
+
+        <div class="glass-card analysis-card">
+
+            <h3>Signal Score</h3>
+
+            <h2 id="score">0 / 100</h2>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================
+AI REASON PANEL
+========================================= -->
+
+<section class="reason-section">
+
+    <div class="glass-card">
+
+        <h2 class="section-title">
+
+            🧠 AI Decision Reason
+
+        </h2>
+
+        <ul id="reasonList" class="reason-list">
+
+            <li>Waiting for market data...</li>
+
+        </ul>
+
+    </div>
+
+</section><!-- =========================================
+SIGNAL HISTORY
+========================================= -->
+
+<section class="history-section">
+
+    <div class="glass-card">
+
+        <h2 class="section-title">
+
+            📜 Signal History
+
+        </h2>
+
+        <div class="history-table">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Time</th>
+                        <th>Pair</th>
+                        <th>Signal</th>
+                        <th>Price</th>
+                        <th>Confidence</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="historyBody">
+
+                    <!-- JavaScript History -->
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================
+PAIR SCANNER
+========================================= -->
+
+<section class="scanner-section">
+
+    <div class="glass-card">
+
+        <h2 class="section-title">
+
+            🔍 Multi Pair Scanner
+
+        </h2>
+
+        <div class="scanner-grid">
+
+            <div class="scanner-card">
+
+                <span>Best Pair</span>
+
+                <h3 id="bestPair">
+
+                    --
+
+                </h3>
+
+            </div>
+
+            <div class="scanner-card">
+
+                <span>Best Signal</span>
+
+                <h3 id="bestSignal">
+
+                    WAIT
+
+                </h3>
+
+            </div>
+
+            <div class="scanner-card">
+
+                <span>Scanner Score</span>
+
+                <h3 id="scannerScore">
+
+                    0
+
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section><!-- ===========================
+     BACKTESTER SECTION
+=========================== -->
+<section class="scanner-section" style="margin-top: 35px;">
+    <h2 class="section-title">📊 AI Strategy Backtester (Last 200 Candles)</h2>
+    <div class="scanner-grid">
+        <div class="scanner-card">
+            <span>Total Simulated Signals</span>
+            <h3 id="btTotal">0</h3>
+        </div>
+        <div class="scanner-card">
+            <span>Win Rate %</span>
+            <h3 id="btWinRate" style="color: #00ff88;">0%</h3>
+        </div>
+        <div class="scanner-card">
+            <span>Wins / Losses</span>
+            <h3 id="btWinLoss" style="color: #4da3ff;">0W / 0L</h3>
+        </div>
+        <div class="scanner-card">
+            <span>Best Performing Pair</span>
+            <h3 id="btBestPair" style="color: #ffd43b;">Analyzing...</h3>
+        </div>
+    </div>
+    <div style="margin-top: 20px; text-align: center;">
+        <button id="backtestBtn" style="padding: 12px 30px; background: #ffd43b; color: #081018; border: none; border-radius: 12px; font-weight: bold; cursor: pointer; font-size: 15px; transition: 0.3s;">
+            ⚡ Run Multi-Pair Backtest
+        </button>
+    </div>
+</section>
+
+<!-- =========================================
+FOOTER
+========================================= -->
+
+<footer>
+
+    <div class="glass-card footer-card">
+
+        <h3>
+
+            AI Forex Signal Pro
+
+        </h3>
+
+        <p>
+
+            Powered by TwelveData API + JavaScript Indicator Engine
+
+        </p>
+
+        <p>
+
+            Indicators: EMA • RSI • MACD • ATR • Momentum • Support & Resistance
+
+        </p>
+
+    </div>
+
+</footer>
+
+</section>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
